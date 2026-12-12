@@ -47,16 +47,16 @@ const openEnquiry = (plan) => {
 /* ------------------------------ Data ------------------------------ */
 
 const membershipPlans = [
-  { id: 't1-10', category: 'T1', years: 10, roomType: 'Standard · 1 Bedroom', occupancy: '2 Adults + 2 Kids (<6 yrs)', title: 'T1 Standard Room (10 Years)', description: 'Perfect for couples and young families seeking 10 consecutive years of memorable annual holidays.', perks: ['6N / 7D annual stay', 'Silver Tier lounge access', 'Zero peak-season surcharge'], tag: 'Popular for couples' },
+  { id: 't1-10', category: 'T1', years: 10, roomType: 'Standard · 1 Bedroom', occupancy: '2 Adults + 2 Kids (<6 yrs)', title: 'T1 Standard Room (10 Years)', description: 'Perfect for couples and young families seeking 10 consecutive years of memorable annual holidays.', perks: ['6N / 7D annual stay', 'Standard Tier lounge access', 'Zero peak-season surcharge'], tag: 'Popular for couples' },
   { id: 't1-30', category: 'T1', years: 30, roomType: 'Standard · 1 Bedroom', occupancy: '2 Adults + 2 Kids (<6 yrs)', title: 'T1 Standard Room (30 Years)', description: 'Three decades of guaranteed annual holidays for couples and growing families.', perks: ['30-year guaranteed vacations', 'Carry forward unused nights', 'Exchange across 3,500+ resorts'], tag: 'Best long-term value' },
-  { id: 't2-10', category: 'T2', years: 10, roomType: 'Suite · 2 Bedrooms', occupancy: '4 Adults + 2 Kids (<6 yrs)', title: 'T2 Suite / 2-Bedroom (10 Years)', description: 'Spacious dual-bedroom suite accommodation for multi-generational families and group adventures.', perks: ['Dual private bedrooms', 'Priority high-season booking', 'Dedicated holiday manager'], tag: 'Ideal for families' },
-  { id: 't2-30', category: 'T2', years: 30, roomType: 'Suite · 2 Bedrooms', occupancy: '4 Adults + 2 Kids (<6 yrs)', title: 'T2 Suite / 2-Bedroom (30 Years)', description: 'The definitive prestige vacation package. 30 years of grand suites and VIP global concierge hospitality.', perks: ['30-year suite entitlement', 'Global RCI & luxury affiliations', 'Complimentary voucher credits'], tag: 'Prestige heritage' },
+  { id: 't2-10', category: 'T2', years: 10, roomType: 'Suite · 2 Bedrooms', occupancy: '4 Adults + 2 Kids (<6 yrs)', title: 'T2 Suite / 2-Bedroom (10 Years)', description: 'Spacious dual-bedroom suite accommodation for multi-generational families and group adventures.', perks: ['Dual private bedrooms', 'Priority high-season booking', 'Dedicated Personal Relationship Manager', 'Exclusive Services for 4-Star & 5-Star Only'], tag: 'Ideal for families' },
+  { id: 't2-30', category: 'T2', years: 30, roomType: 'Suite · 2 Bedrooms', occupancy: '4 Adults + 2 Kids (<6 yrs)', title: 'T2 Suite / 2-Bedroom (30 Years)', description: 'The definitive prestige vacation package. 30 years of grand suites and VIP global concierge hospitality.', perks: ['30-year suite entitlement', 'Global RCI & luxury affiliations', 'Complimentary voucher credits', 'Dedicated Personal Relationship Manager', 'Exclusive Services for 4-Star & 5-Star Only'], tag: 'Prestige heritage' },
 ]
 const getPlan = (cat, years) => membershipPlans.find((p) => p.category === cat && p.years === years)
 
 const PLAN_META = {
-  T1: { name: 'Silver', label: 'T1 · Standard Room', cta: 'Choose Silver' },
-  T2: { name: 'Gold', label: 'T2 · 2-Bedroom Suite', cta: 'Choose Gold' },
+  T1: { name: 'Standard', cta: 'Choose Standard' },
+  T2: { name: 'VIP', cta: 'Choose VIP' },
 }
 
 const HERO_CHIPS = ['6N / 7D every year', '3,500+ resorts', 'Zero peak surcharge', '10 & 30 year options']
@@ -220,9 +220,6 @@ function PlanCard({ cat, years, reduced, index }) {
           <h3 className="m-0 font-rader text-[28px] sm:text-[32px] font-bold leading-none tracking-tight text-white">
             {meta.name} Package
           </h3>
-          <p className="mt-1.5 font-varela text-xs font-semibold text-[#b3d565]">
-            {meta.label}
-          </p>
         </div>
 
         {/* Tenure & Annual Nights Banner */}
@@ -286,7 +283,7 @@ function PlanCard({ cat, years, reduced, index }) {
               : 'bg-[#b3d565] text-[#07241a] hover:bg-white'
           }`}
         >
-          <span>{isGold ? 'Inquire for Gold Package' : 'Inquire for Silver Package'}</span>
+          <span>{isGold ? 'Inquire for VIP Package' : 'Inquire for Standard Package'}</span>
           <span className="grid h-9 w-9 place-items-center rounded-full bg-[#07241a] text-[#b3d565] transition-transform duration-300 group-hover:rotate-45">
             <ArrowUpRight className="h-4 w-4" />
           </span>
@@ -360,7 +357,7 @@ function CompareTable({ reduced }) {
       label: 'Privileges & Concierge',
       sub: 'On-ground service standard',
       icon: Sparkles,
-      silver: 'Silver Lounge access & holiday transfer rights',
+      silver: 'Standard Lounge access & holiday transfer rights',
       gold: 'Dedicated holiday manager & priority high-season booking',
       goldBadge: 'VIP Manager',
     },
@@ -399,7 +396,7 @@ function CompareTable({ reduced }) {
               mobileTab === 't1' ? 'bg-[#096c27] text-white' : 'text-[#07241a]/70 hover:text-[#07241a]'
             }`}
           >
-            Silver
+            Standard
           </button>
           <button
             type="button"
@@ -408,7 +405,7 @@ function CompareTable({ reduced }) {
               mobileTab === 't2' ? 'bg-[#096c27] text-white' : 'text-[#07241a]/70 hover:text-[#07241a]'
             }`}
           >
-            Gold
+            VIP
           </button>
         </div>
       </div>
@@ -446,7 +443,7 @@ function CompareTable({ reduced }) {
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#096c27]/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#096c27]">
                         <Star className="h-3 w-3" />
-                        Silver Tier
+                        Standard Tier
                       </span>
                       <span className="rounded-full bg-white px-2 py-0.5 text-[10.5px] font-bold text-[#096c27] border border-[#096c27]/20">
                         T1
@@ -473,7 +470,7 @@ function CompareTable({ reduced }) {
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ffd84d] to-[#b3d565] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#07241a] shadow-sm">
                         <Crown className="h-3 w-3" />
-                        Gold Tier · Flagship
+                        VIP Tier · Flagship
                       </span>
                       <span className="rounded-full bg-[#07241a] px-2 py-0.5 text-[10.5px] font-bold text-[#ffd84d]">
                         T2
@@ -573,7 +570,7 @@ function CompareTable({ reduced }) {
                       onClick={() => openEnquiry(t)}
                       className="group flex w-full items-center justify-between rounded-full bg-[#b3d565] py-2 pl-4 pr-1.5 text-xs font-bold text-[#07241a] transition-all hover:bg-[#07241a] hover:text-white shadow-sm"
                     >
-                      <span>Inquire Silver</span>
+                      <span>Inquire Standard</span>
                       <span className="grid h-7 w-7 place-items-center rounded-full bg-[#07241a] text-[#b3d565] transition-transform group-hover:rotate-45 group-hover:bg-[#b3d565] group-hover:text-[#07241a]">
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
@@ -588,7 +585,7 @@ function CompareTable({ reduced }) {
                       onClick={() => openEnquiry(g)}
                       className="group flex w-full items-center justify-between rounded-full bg-gradient-to-r from-[#ffd84d] to-[#b3d565] py-2 pl-4 pr-1.5 text-xs font-bold text-[#07241a] transition-all hover:scale-[1.02] shadow-md"
                     >
-                      <span>Inquire Gold</span>
+                      <span>Inquire VIP</span>
                       <span className="grid h-7 w-7 place-items-center rounded-full bg-[#07241a] text-[#ffd84d] transition-transform group-hover:rotate-45">
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
@@ -632,9 +629,6 @@ function MembershipCard({ cat, reduced, index }) {
               {meta.name} Privilege Pass
             </span>
           </div>
-          <span className="font-varela text-xs font-semibold text-white/70">
-            {meta.label}
-          </span>
         </div>
 
         {/* 3D Flippable Card Stage */}
@@ -679,9 +673,6 @@ function MembershipCard({ cat, reduced, index }) {
                     </li>
                   ))}
                 </ul>
-                <p className="m-0 px-5 pb-3 text-[10px] text-[#faf6ea]/65">
-                  {meta.label} · Official CHIS Membership Card
-                </p>
               </div>
             </div>
           </motion.div>
@@ -737,7 +728,7 @@ function MembershipCard({ cat, reduced, index }) {
               : 'bg-[#b3d565] hover:bg-white'
           }`}
         >
-          {isGold ? 'Inquire for Gold Card' : 'Inquire for Silver Card'}
+          {isGold ? 'Inquire for VIP Card' : 'Inquire for Standard Card'}
           <ArrowUpRight className="h-4 w-4" />
         </button>
       </div>
@@ -957,7 +948,7 @@ export default function VacationPackagesPage() {
                 eyebrow="Tier breakdown"
                 title="Compare"
                 accent="plans."
-                copy="Same promise, two sizes. Here is what changes between Silver and Gold."
+                copy="Same promise, two sizes. Here is what changes between Standard and VIP."
               />
               <h2 id="compare-title" className="sr-only">Compare plans</h2>
               <CompareTable reduced={reduced} />
@@ -972,7 +963,7 @@ export default function VacationPackagesPage() {
                   eyebrow="Included"
                   title="With every"
                   accent="plan."
-                  copy="Silver or Gold, 10 or 30 years: these come standard."
+                  copy="Standard or VIP, 10 or 30 years: these come standard."
                 />
                 <h2 id="included-title" className="sr-only">Included with every plan</h2>
                 <Fade reduced={reduced}>
